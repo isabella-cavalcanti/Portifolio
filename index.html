@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Isabella Cavalcanti</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfólio de Isabella Cavalcanti: dados, BI, otimização e apps web.">
+<meta property="og:title" content="Isabella Cavalcanti">
+<meta property="og:description" content="Dados, BI, otimização e apps web, em um portfólio para mexer.">
+<meta name="theme-color" content="#04070c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304070c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%233df5c0'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4' fill='none' stroke='%23927dff' stroke-width='2' transform='rotate(-20 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="particulas" aria-hidden="true"></canvas>
+<div class="luz" id="luz" aria-hidden="true"></div>
+
+<header class="topo">
+  <nav aria-label="Seções">
+    <a href="#projetos">Projetos</a>
+    <a href="#algoritmo">Algoritmo</a>
+    <a href="#consulta">SQL</a>
+    <a href="#trajetoria">Trajetória</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="ajustes">
+    <div class="cores" id="cores" role="group" aria-label="Cor do site"></div>
+    <button id="pausar" type="button" aria-label="Pausar animações" aria-pressed="false"><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero cena" id="inicio">
+  <h1 id="nome" aria-label="Isabella Cavalcanti"><span aria-hidden="true">Isabella</span><span aria-hidden="true">Cavalcanti</span></h1>
+  <p class="frase">Transformo dados em <b id="palavra">painéis</b></p>
+  <p class="lead">Estudo Ciência da Computação no Mackenzie e sou estagiária de Analytics no Bradesco.</p>
+  <div class="botoes">
+    <a class="botao cheio" href="#projetos">Ver projetos</a>
+    <a class="botao" href="https://github.com/isabella-cavalcanti">GitHub</a>
+    <a class="botao" href="https://www.linkedin.com/in/isabella-cavalcanti-campelo-194745282">LinkedIn</a>
+  </div>
+  <p class="dica">Passe o mouse nas partículas e clique para explodir</p>
+</section>
+
+<div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
+
+<section class="projetos cena" id="projetos">
+  <div class="palco">
+    <h2>Projetos que estão no ar</h2>
+    <div class="roda" id="roda"></div>
+    <div class="legenda" id="legenda" aria-live="polite">
+      <h3 id="l-nome"></h3>
+      <p id="l-resumo"></p>
+    </div>
+    <div class="barra" id="barra"></div>
+  </div>
+</section>
+
+<section class="algoritmo cena" id="algoritmo">
+  <div class="texto">
+    <h2>Tente vencer meu algoritmo</h2>
+    <p>Este é o coração do projeto Hubs de Entrega. Clique nos quadrados para abrir ou fechar hubs em São Paulo e deixe a rede barata, sem pedidos fora do prazo. Os dados são fictícios.</p>
+    <button class="botao cheio" id="otimizar" type="button">Ver a resposta do algoritmo</button>
+    <p id="mapa-aviso" class="aviso" aria-live="polite"></p>
+  </div>
+  <div class="painel">
+    <dl class="numeros">
+      <div><dt>Custo por dia</dt><dd id="n-custo"></dd></div>
+      <div><dt>Hubs abertos</dt><dd id="n-hubs"></dd></div>
+      <div><dt>Tempo médio</dt><dd id="n-tempo"></dd></div>
+      <div><dt>Fora do prazo</dt><dd id="n-fora"></dd></div>
+    </dl>
+    <svg id="mapa" viewBox="0 0 620 600" role="group" aria-label="Mapa com 14 hubs e 40 bairros de São Paulo"></svg>
+  </div>
+</section>
+
+<section class="consulta cena" id="consulta">
+  <div class="texto">
+    <h2>Pergunte em SQL</h2>
+    <p>Escolha uma pergunta ou escreva a sua. As tabelas são <code>projetos</code>, <code>trabalhos</code>, <code>participacoes</code>, <code>ferramentas</code> e <code>certificados</code>.</p>
+    <div class="prontas" id="prontas"></div>
+  </div>
+  <div class="painel">
+    <label for="sql">Consulta</label>
+    <textarea id="sql" rows="4" spellcheck="false" autocapitalize="off"></textarea>
+    <div class="console-acao">
+      <button class="botao cheio" id="executar" type="button">Executar</button>
+      <span id="sql-status" aria-live="polite"></span>
+    </div>
+    <div class="resultado" id="resultado" tabindex="0" role="region" aria-label="Resultado da consulta"></div>
+  </div>
+</section>
+
+<section class="trajetoria cena" id="trajetoria">
+  <div class="sobre">
+    <div class="foto" id="foto"><img src="img/isabella.jpg" alt="Isabella Cavalcanti" width="900" height="1200" loading="lazy"></div>
+    <p>Moro em Osasco, SP, e estou no 4º semestre. O FloodMap foi meu primeiro contato com HTML, e foi ele que me fez perder o medo de começar algo do zero.</p>
+  </div>
+  <div>
+    <h2>Trajetória</h2>
+    <ol class="rota" id="rota"></ol>
+  </div>
+</section>
+
+<section class="alem" id="alem">
+  <h2>Além do trabalho</h2>
+  <div class="extras" id="extras"></div>
+</section>
+
+<section class="contato cena" id="contato">
+  <h2>Vamos conversar?</h2>
+  <a class="email" href="mailto:isabella.ccampelo@yahoo.com">isabella.ccampelo@yahoo.com</a>
+  <div class="botoes">
+    <button class="botao cheio" id="copiar" type="button">Copiar e-mail</button>
+    <a class="botao" href="https://www.linkedin.com/in/isabella-cavalcanti-campelo-194745282">LinkedIn</a>
+    <a class="botao" href="https://github.com/isabella-cavalcanti">GitHub</a>
+  </div>
+</section>
+</main>
+
+<dialog id="detalhe" aria-labelledby="d-nome">
+  <button class="fechar" id="fechar" type="button" aria-label="Fechar">×</button>
+  <img id="d-imagem" alt="">
+  <div class="d-corpo">
+    <h3 id="d-nome"></h3>
+    <h4>O problema</h4><p id="d-problema"></p>
+    <h4>O que eu fiz</h4><p id="d-solucao"></p>
+    <ul class="tags" id="d-tags"></ul>
+    <div class="botoes">
+      <a class="botao cheio" id="d-site">Abrir o projeto</a>
+      <a class="botao" id="d-codigo">Ver o código</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="dados.js"></script>
+<script src="particulas.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
