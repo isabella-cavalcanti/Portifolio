@@ -438,14 +438,14 @@ mostrarRede();
 const TABELAS = {
   projetos: PROJETOS.map(p => ({ nome: p.nome, tipo: p.tipos.join(", "), tecnologias: p.tecnologias.join(", "), resumo: p.resumo })),
   trabalhos: TRABALHOS.map(e => ({ cargo: e.cargo, lugar: e.lugar, periodo: e.periodo, inicio: e.inicio, descricao: e.texto })),
-  participacoes: PARTICIPACOES.map(p => ({ nome: p.nome, papel: p.papel, periodo: p.periodo, descricao: p.texto })),
+  participacoes: PARTICIPACOES.map(p => ({ nome: p.nome, papel: p.papel, periodo: p.periodo, habilidades: p.habilidades.join(", "), descricao: p.texto })),
   ferramentas: FERRAMENTAS,
   certificados: CERTIFICADOS
 };
 
 const CONSULTAS = [
   ["Onde ela já trabalhou?", "SELECT cargo, lugar, periodo\nFROM trabalhos\nORDER BY inicio DESC"],
-  ["Do que ela participa na faculdade?", "SELECT nome, papel\nFROM participacoes"],
+  ["Que qualidades ela desenvolveu?", "SELECT nome, habilidades\nFROM participacoes"],
   ["O que ela usa no trabalho?", "SELECT nome, area\nFROM ferramentas\nWHERE onde_uso LIKE '%Bradesco%'"],
   ["Quais projetos usam Python?", "SELECT nome, tecnologias\nFROM projetos\nWHERE tecnologias LIKE '%Python%'"],
   ["Quais certificados ela tem?", "SELECT *\nFROM certificados"]
@@ -571,7 +571,9 @@ TRABALHOS.forEach(e => {
 // Além do trabalho: cartões que entram ao rolar e inclinam com o mouse
 PARTICIPACOES.forEach(p => {
   const c = criar("article", "extra");
-  c.append(criar("h3", "", p.nome), criar("p", "papel", p.papel), criar("p", "", p.texto), criar("p", "quando", p.periodo));
+  const lista = criar("ul", "tags");
+  lista.append(...p.habilidades.map(h => criar("li", "", h)));
+  c.append(criar("h3", "", p.nome), criar("p", "papel", p.papel), criar("p", "", p.texto), criar("p", "titulo", "O que eu desenvolvo aqui"), lista, criar("p", "quando", p.periodo));
   if (temMouse) {
     c.addEventListener("pointermove", e => {
       if (parado) return;

@@ -156,7 +156,11 @@ textarea{display:block;width:100%;padding:16px;border:1px solid var(--borda);bor
 .extra:hover{border-color:var(--c1)}
 .extra h3{font-size:clamp(26px,2.4vw,34px);font-weight:700;line-height:1.05}
 .extra .papel{color:var(--c1);font-weight:600}
-.extra .quando{margin-top:auto;padding-top:12px;color:var(--suave);font-size:15px}
+.intro{margin-top:20px;font-size:clamp(18px,1.6vw,22px);color:var(--suave)}
+.extra .titulo{margin-top:auto;padding-top:14px;font-weight:600}
+.extra .tags{margin:0}
+.extra .tags li{border-color:var(--c1);background:var(--fundo)}
+.extra .quando{padding-top:8px;color:var(--suave);font-size:15px}
 
 /* Contato */
 .contato{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;gap:24px;padding-bottom:72px}

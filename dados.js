@@ -93,12 +93,15 @@ const TRABALHOS = [
 
 // Extensão e faculdade: aparece na seção Além do trabalho
 const PARTICIPACOES = [
+  { nome: "Representante de sala", papel: "Porta-voz da turma", periodo: "Ciência da Computação, Mackenzie",
+    texto: "Levo as demandas da sala adiante, medio conflitos e ajudo a turma a tomar decisões. Também cuido da organização: montei o calendário geral do semestre e materiais de estudo para todos.",
+    habilidades: ["Comunicação", "Mediação de conflitos", "Tomada de decisão", "Organização"] },
   { nome: "WomanTech", papel: "Team leader e focal", periodo: "Desde o 1º semestre de 2026",
-    texto: "Projeto de extensão que aproxima mulheres da tecnologia. Entrei como integrante e hoje apoio todos os grupos, conduzo as reuniões de feedback e desenvolvi o site novo." },
+    texto: "Entrei como integrante e hoje sou o ponto de apoio de todos os grupos do projeto, que aproxima mulheres da tecnologia. Tiro dúvidas, conduzo as reuniões de feedback e desenvolvi o site novo.",
+    habilidades: ["Liderança", "Feedback", "Gestão de entregas", "Trabalho em equipe"] },
   { nome: "Monitoria", papel: "Monitora de Lógica Matemática", periodo: "2º semestre de 2026",
-    texto: "Tiro dúvidas da turma e, por iniciativa própria, preparo revisões antes das listas e provas." },
-  { nome: "Representação de sala", papel: "Representante da turma", periodo: "Ciência da Computação, Mackenzie",
-    texto: "Represento a minha turma e criei materiais para ela, como o calendário do semestre e o estudo de modelagem." }
+    texto: "Tiro dúvidas e ajudo a turma a entender uma matéria bem abstrata. Por iniciativa própria, preparo e apresento revisões antes das listas e provas.",
+    habilidades: ["Didática", "Escuta", "Iniciativa", "Apresentação em público"] }
 ];
 
 const FERRAMENTAS = [
