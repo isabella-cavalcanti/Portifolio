@@ -85,10 +85,27 @@ const PROJETOS = [
 
 // Só trabalho: aparece na seção Trajetória
 const TRABALHOS = [
-  { periodo: "Jun 2025 a jun 2026", inicio: "2025-06", cargo: "Jovem Aprendiz", lugar: "Mercado Livre",
-    texto: "Trabalhei com os sistemas internos da empresa." },
-  { periodo: "Jun 2026 até hoje", inicio: "2026-06", cargo: "Estagiária de Analytics", lugar: "Bradesco",
-    texto: "Passei por modelagem e hoje estou em BI. Cuido de painéis que já existem e crio novos a partir das demandas da área, com SQL, Python, PySpark e Power BI." }
+  { periodo: "Jun 2025 a jun 2026", inicio: "2025-06", cargo: "Jovem Aprendiz", lugar: "Mercado Livre, segurança eletrônica",
+    texto: "Meu primeiro emprego. Foi onde aprendi como funciona um ambiente profissional, com prazos, prioridades e gente esperando uma resposta.",
+    atividades: [
+      "Atendia chamados da área de segurança eletrônica e dava retorno a quem abriu",
+      "Fazia o acompanhamento (follow-up) das demandas para nada ficar parado",
+      "Conduzia reuniões com os clientes para entender o pedido e alinhar os próximos passos",
+      "Organizava os chamados no Jira e a documentação no Confluence"
+    ],
+    aprendi: "Comunicação com o cliente, organização e responsabilidade com prazo.",
+    ferramentas: ["Jira", "Confluence"] },
+  { periodo: "Jun 2026 até hoje", inicio: "2026-06", cargo: "Estagiária de Analytics", lugar: "Bradesco, Governança e Riscos Não Financeiros",
+    texto: "Comecei em modelagem e hoje estou em BI, transformando as demandas da área em painéis que apoiam decisões.",
+    atividades: [
+      "Crio painéis no Power BI, do pedido no Jira até a validação dos dados",
+      "Cuido da sustentação dos painéis que já existem, com atualização de bases e correções",
+      "Trato e consulto dados com SQL, Python e PySpark no Databricks",
+      "Atualizo as regras de acesso dos painéis (RLS), para cada pessoa ver só o que pode",
+      "Documento os painéis no Confluence, para o time conseguir dar continuidade"
+    ],
+    aprendi: "Entender a necessidade de quem pede, cuidar da qualidade do dado e trabalhar com informação sensível.",
+    ferramentas: ["Power BI", "SQL", "Python", "PySpark", "Databricks", "Jira", "Confluence"] }
 ];
 
 // Extensão e faculdade: aparece na seção Além do trabalho
@@ -108,6 +125,7 @@ const FERRAMENTAS = [
   { nome: "SQL", area: "Dados", onde_uso: "Bradesco e WomanTech" },
   { nome: "Python", area: "Dados", onde_uso: "Bradesco e Hubs de Entrega" },
   { nome: "PySpark", area: "Dados", onde_uso: "Bradesco" },
+  { nome: "Databricks", area: "Dados", onde_uso: "Bradesco" },
   { nome: "Power BI", area: "BI", onde_uso: "Bradesco" },
   { nome: "Excel", area: "BI", onde_uso: "Bradesco" },
   { nome: "PuLP (MILP)", area: "Otimização", onde_uso: "Hubs de Entrega" },
@@ -117,7 +135,7 @@ const FERRAMENTAS = [
   { nome: "JavaScript", area: "Web", onde_uso: "Todos os sites" },
   { nome: "Supabase", area: "Web", onde_uso: "WomanTech" },
   { nome: "Git e GitHub", area: "Web", onde_uso: "Todos os projetos" },
-  { nome: "Jira e Confluence", area: "Organização", onde_uso: "Bradesco" }
+  { nome: "Jira e Confluence", area: "Organização", onde_uso: "Bradesco e Mercado Livre" }
 ];
 
 const CERTIFICADOS = [

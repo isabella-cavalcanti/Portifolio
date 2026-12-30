@@ -437,7 +437,7 @@ mostrarRede();
 // ============================================================
 const TABELAS = {
   projetos: PROJETOS.map(p => ({ nome: p.nome, tipo: p.tipos.join(", "), tecnologias: p.tecnologias.join(", "), resumo: p.resumo })),
-  trabalhos: TRABALHOS.map(e => ({ cargo: e.cargo, lugar: e.lugar, periodo: e.periodo, inicio: e.inicio, descricao: e.texto })),
+  trabalhos: TRABALHOS.map(e => ({ cargo: e.cargo, lugar: e.lugar, periodo: e.periodo, inicio: e.inicio, ferramentas: e.ferramentas.join(", "), atividades: e.atividades.join("; "), aprendizado: e.aprendi })),
   participacoes: PARTICIPACOES.map(p => ({ nome: p.nome, papel: p.papel, periodo: p.periodo, habilidades: p.habilidades.join(", "), descricao: p.texto })),
   ferramentas: FERRAMENTAS,
   certificados: CERTIFICADOS
@@ -565,7 +565,16 @@ mostrarConsulta();
 const rota = pegar("rota");
 TRABALHOS.forEach(e => {
   const li = criar("li");
-  li.append(criar("time", "", e.periodo), criar("h3", "", e.cargo), criar("p", "lugar", e.lugar), criar("p", "", e.texto));
+  const atividades = criar("ul", "atividades"), usadas = criar("ul", "tags");
+  atividades.append(...e.atividades.map((a, n) => {
+    const item = criar("li", "", a);
+    item.style.setProperty("--n", n);   // cada item entra um pouco depois do anterior
+    return item;
+  }));
+  usadas.append(...e.ferramentas.map(f => criar("li", "", f)));
+  const aprendi = criar("p", "aprendi");
+  aprendi.append(criar("b", "", "O que levo daqui: "), e.aprendi);
+  li.append(criar("time", "", e.periodo), criar("h3", "", e.cargo), criar("p", "lugar", e.lugar), criar("p", "", e.texto), atividades, aprendi, usadas);
   rota.append(li);
 });
 // Além do trabalho: cartões que entram ao rolar e inclinam com o mouse
